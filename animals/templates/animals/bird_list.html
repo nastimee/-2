@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Птицы</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        table { border-collapse: collapse; width: 100%; max-width: 700px; margin-top: 15px; }
+        th, td { border: 1px solid #333; padding: 8px 12px; text-align: left; }
+        th { background: #e8e8e8; }
+        tr:nth-child(even) { background: #f7f7f7; }
+    </style>
+</head>
+<body>
+    <p><a href="{% url 'mammal_list' %}">Млекопитающие</a> | <a href="{% url 'bird_list' %}">Птицы</a></p>
+
+    <h1>Список птиц</h1>
+
+    <form method="get">
+        <input type="text" name="search" size="32" value="{{ search_query }}" placeholder="Название или размах крыльев">
+        <button type="submit">Найти</button>
+    </form>
+
+    {% if birds %}
+        <table>
+            <tr>
+                <th>Название</th>
+                <th>Место обитания</th>
+                <th>Размах крыльев, см</th>
+            </tr>
+            {% for bird in birds %}
+            <tr>
+                <td>{{ bird.get_name }}</td>
+                <td>{{ bird.get_habitat }}</td>
+                <td>{{ bird.get_wingspan }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Нет результатов, соответствующих поиску.</p>
+    {% endif %}
+</body>
+</html>
