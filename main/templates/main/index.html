@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Поиск</title>
+    <link rel="stylesheet" href="{% static 'main/styles.css' %}">
+</head>
+<body>
+
+    <header class="top-bar">
+        <nav class="top-links">
+            <a href="#">О нас</a>
+            <a href="#">Магазин</a>
+        </nav>
+        <nav class="top-right">
+            <a href="#">Почта</a>
+            <a href="#">Картинки</a>
+            <a href="#" class="login-btn">Войти</a>
+        </nav>
+    </header>
+
+    <main class="center">
+        <h1 class="logo">
+            <span class="b">П</span><span class="r">о</span><span class="y">и</span><span class="b">с</span><span class="g">к</span><span class="r">о</span><span class="b">в</span>
+        </h1>
+
+        <div class="search-box">
+            <span class="icon">&#128269;</span>
+            <input type="text" placeholder="Поиск в интернете">
+            <span class="icon">&#127908;</span>
+        </div>
+
+        <div class="buttons">
+            <button type="button">Поиск</button>
+            <button type="button">Мне повезёт!</button>
+        </div>
+
+        <p class="lang">Доступно на: <a href="#">English</a> <a href="#">Русский</a></p>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-top">Россия</div>
+        <div class="footer-bottom">
+            <div>
+                <a href="#">Реклама</a>
+                <a href="#">Для бизнеса</a>
+                <a href="#">О принципах работы</a>
+            </div>
+            <div>
+                <a href="#">Конфиденциальность</a>
+                <a href="#">Условия</a>
+                <a href="#">Настройки</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
